@@ -12,7 +12,7 @@
 
 **Creating Tools**
 - [Building Workflows](https://github.com/CoreWorxLab/caal/blob/main/docs/N8N-WORKFLOWS.md)
-- [Tool Registry](https://github.com/CoreWorxLab/caal-tools)
+- **[Tool Registry](Tool-Registry)**
 - [Contributing](https://github.com/CoreWorxLab/caal-tools/blob/main/CONTRIBUTING.md)
 
 **Integrations**

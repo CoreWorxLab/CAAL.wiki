@@ -14,7 +14,7 @@ Welcome to the CAAL documentation wiki. CAAL is a local voice assistant built on
 
 ### Creating Tools
 - **[Building n8n Workflows](https://github.com/CoreWorxLab/caal/blob/main/docs/N8N-WORKFLOWS.md)** - Create voice-callable tools
-- [Tool Registry](https://github.com/CoreWorxLab/caal-tools) - Browse and submit community tools
+- **[Tool Registry](Tool-Registry)** - Browse, install, and submit community tools
 - [Contributing Guide](https://github.com/CoreWorxLab/caal-tools/blob/main/CONTRIBUTING.md) - Submit your tools
 
 ### Integrations
