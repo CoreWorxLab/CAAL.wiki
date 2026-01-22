@@ -7,7 +7,7 @@ The CAAL Tool Registry is a community-driven platform for sharing voice-optimize
 Unlike generic n8n templates, registry tools are optimized for voice:
 
 - **Voice triggers** - Example phrases showing how to invoke the tool
-- **Low latency** - Tested for < 5 second responses
+- **Low latency** - Optimized for quick responses
 - **Conversational responses** - Natural language, not raw JSON
 - **One-click installation** - Pre-configured with sensible defaults
 - **Parameterized** - Service URLs and credentials as variables
@@ -163,7 +163,7 @@ Your tool must:
 - [ ] Return voice-friendly responses (not raw JSON)
 - [ ] Handle errors gracefully
 - [ ] Not contain hardcoded secrets
-- [ ] Complete in under 5 seconds
+- [ ] Respond quickly. Use quick response + delayed /announce webhook for longer tasks
 
 **See [How Tool Calling Works](How-Tool-Calling-Works#creating-a-voice-callable-workflow) for detailed workflow building guide.**
 
@@ -174,16 +174,16 @@ Here's what happens after you submit:
 ```
 ┌────────────────────────────────────────────────────────────────┐
 │  1. CAAL Frontend (Your Browser)                               │
-│                                                                 │
+│                                                                │
 │  • Sanitizes workflow locally (secrets never sent)             │
 │  • Shows security confirmation dialog                          │
-│  • POSTs sanitized workflow to registry.caal.io               │
+│  • POSTs sanitized workflow to registry.caal.io                │
 └────────────────────────┬───────────────────────────────────────┘
                          │
                          ▼
 ┌────────────────────────────────────────────────────────────────┐
 │  2. Submission Form (registry.caal.io)                         │
-│                                                                 │
+│                                                                │
 │  • Pre-filled with suggested values                            │
 │  • User adds voice triggers, category, description             │
 │  • Validates inputs                                            │
@@ -193,7 +193,7 @@ Here's what happens after you submit:
                          ▼
 ┌────────────────────────────────────────────────────────────────┐
 │  3. PR Creation                                                │
-│                                                                 │
+│                                                                │
 │  • Creates branch in caal-tools repo                           │
 │  • Commits files:                                              │
 │    - workflow.json (sanitized)                                 │
@@ -206,7 +206,7 @@ Here's what happens after you submit:
                          ▼
 ┌────────────────────────────────────────────────────────────────┐
 │  4. Automated Review                                           │
-│                                                                 │
+│                                                                │
 │  • Validates manifest schema                                   │
 │  • Checks workflow structure                                   │
 │  • Verifies no hardcoded secrets                               │
@@ -219,7 +219,7 @@ Here's what happens after you submit:
                          ▼
 ┌────────────────────────────────────────────────────────────────┐
 │  5. Merge & Publish                                            │
-│                                                                 │
+│                                                                │
 │  • Maintainer reviews and merges PR                            │
 │  • Registry index regenerates                                  │
 │  • Tool appears in registry                                    │
