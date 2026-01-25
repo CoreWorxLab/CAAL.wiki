@@ -12,6 +12,48 @@ Unlike generic n8n templates, registry tools are optimized for voice:
 - **One-click installation** - Pre-configured with sensible defaults
 - **Parameterized** - Service URLs and credentials as variables
 
+## Tool Types
+
+### Individual Tools
+
+Single-purpose tools that do one specific thing well.
+
+**Naming:** `service_action_object` (e.g., `truenas_get_status`, `radarr_add_movie`)
+
+**Example:**
+- "What's my TrueNAS status?" → `truenas_get_status`
+- "Add Inception to Radarr" → `radarr_add_movie`
+
+### Tool Suites
+
+Multi-action tools that group related functionality into a single workflow using a Switch node.
+
+**Naming:** `service` (e.g., `google_tasks`, `truenas`, `espn_nhl`)
+
+**Example:** The `google_tasks` suite handles multiple actions:
+- "What's on my task list?" → `action: get`
+- "Add task buy groceries" → `action: add`
+- "Mark done the groceries task" → `action: complete`
+- "Delete the milk task" → `action: delete`
+
+**Why suites?**
+- **80% fewer workflows** - 100 capabilities in ~20 suites vs 100 separate workflows
+- **Shared logic** - Common error handling, credentials, rate limiting
+- **Cleaner registry** - Browse by service, not individual actions
+- **Better for LLMs** - Fewer top-level tool choices
+
+**Manifest fields for suites:**
+```json
+{
+  "name": "google_tasks",
+  "friendlyName": "Google Tasks",
+  "toolSuite": true,
+  "actions": ["get", "add", "complete", "delete"],
+  "icon": "google_tasks.svg",
+  ...
+}
+```
+
 ## Discovering Tools
 
 ### In CAAL (Recommended)
