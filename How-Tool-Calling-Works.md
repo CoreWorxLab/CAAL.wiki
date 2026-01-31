@@ -1,6 +1,6 @@
 # How Tool Calling Works
 
-This guide explains how CAAL discovers, understands, and executes n8n workflows as voice-callable tools.
+This guide explains how CAAL discovers, understands, and executes n8n workflows as voice-callable tools. For the complete tool system (spec, registry, submission pipeline), see the [CAAL Tool API](CAAL-Tool-API).
 
 ## Overview
 
@@ -29,43 +29,44 @@ CAAL transforms n8n workflows into LLM tools via the Model Context Protocol (MCP
 ┌─────────────────────────────────────────────────────────────────┐
 │                    2. LLM Sees Tool                             │
 │                                                                 │
-│  Tool Name: weather_get_forecast                                │
+│  Tool Name: weather_aus                                         │
 │                                                                 │
 │  Description (from webhook notes):                              │
-│  "Get current weather for a location.                           │
-│                                                                 │
+│  "Weather tool - forecast and current conditions                │
+│   for Australia.                                                │
 │   Parameters:                                                   │
-│   - location (required): City name or zip code                  │
-│   - units (optional): metric or imperial, defaults to imperial" │
+│   - action (required): 'forecast' or 'current'                  │
+│   - location (required): city, suburb, or postcode              │
+│   - days (optional, default 7): forecast days ahead"            │
 └─────────────────────────────┬───────────────────────────────────┘
                               │
                               ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │                   3. LLM Decides to Call Tool                   │
 │                                                                 │
-│  User said: "What's the weather in Seattle?"                    │
-│  LLM extracts: location = "Seattle"                             │
-│  LLM decides to call: weather_get_forecast({"location": "Seattle"}) │
+│  User said: "What's the weather in Sydney?"                     │
+│  LLM extracts: action = "current", location = "Sydney"          │
+│  LLM calls: weather_aus({"action":"current","location":"Sydney"}) │
 └─────────────────────────────┬───────────────────────────────────┘
                               │
                               ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │                      4. CAAL Executes Tool                      │
 │                                                                 │
-│  POST http://n8n:5678/webhook/weather_get_forecast             │
-│  Content-Type: application/json                                │
-│  Body: {"location": "Seattle"}                                 │
+│  POST http://n8n:5678/webhook/weather_aus                       │
+│  Content-Type: application/json                                 │
+│  Body: {"action": "current", "location": "Sydney"}              │
 └─────────────────────────────┬───────────────────────────────────┘
                               │
                               ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │                   5. n8n Workflow Executes                      │
 │                                                                 │
-│  Webhook → HTTP Request (weather API) → Code (format) → Respond │
+│  Webhook → Switch (action) → HTTP Request → Code → Respond      │
 │                                                                 │
 │  Returns: {                                                     │
-│    "message": "Seattle is 52 degrees and cloudy",               │
-│    "weather": {"temp": 52, "condition": "cloudy"}               │
+│    "message": "Sydney is 24 degrees and sunny",                 │
+│    "weather": {"temp": 24, "condition": "sunny"}                │
 │  }                                                              │
 └─────────────────────────────┬───────────────────────────────────┘
                               │
@@ -76,7 +77,7 @@ CAAL transforms n8n workflows into LLM tools via the Model Context Protocol (MCP
 │  • Reads the "message" field aloud                              │
 │  • Caches the "weather" data for follow-up questions            │
 │                                                                 │
-│  Voice Output: "Seattle is 52 degrees and cloudy"               │
+│  Voice Output: "Sydney is 24 degrees and sunny"                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -89,44 +90,25 @@ This is the critical piece that makes everything work. The webhook node's notes 
 ### Example Webhook Notes
 
 ```
-Get current weather for a location.
+Weather tool - forecast and current conditions for Australia.
 
 Parameters:
-- location (required): City name or zip code
-- units (optional): "metric" or "imperial", defaults to imperial
+- action (required): 'forecast' or 'current'
+- location (required): city, suburb, or postcode
+- days (optional, default 7): forecast days ahead (1-7), use for 'next week' queries
+- target_day (optional): specific weekday like 'Monday', use only for 'on Friday' style queries
 
-Returns current temperature and conditions.
+Examples: 'Sydney weather', 'Melbourne next week' (days=7)
 ```
 
-### What the LLM Sees
+### What Makes a Good Description
 
-When CAAL discovers this workflow, it creates a tool definition:
+- **Start broad, then scope** - "Weather tool - forecast for Australia" not "Australian weather tool" (the restrictive version won't match "Sydney weather" queries)
+- **Use exact parameter names** - `query` not "search term", `days` not "number of days"
+- **Disambiguate similar params** - explain when to use `days` vs `target_day`
+- **Include examples** mapping natural language to parameters
 
-```json
-{
-  "name": "weather_get_forecast",
-  "description": "Get current weather for a location.\n\nParameters:\n- location (required): City name or zip code\n- units (optional): \"metric\" or \"imperial\", defaults to imperial\n\nReturns current temperature and conditions.",
-  "parameters": {
-    "type": "object",
-    "properties": {
-      "location": {"type": "string"},
-      "units": {"type": "string"}
-    },
-    "required": ["location"]
-  }
-}
-```
-
-The LLM reads this description and learns:
-- What the tool does
-- What parameters it accepts
-- Which parameters are required
-- What format to use
-
-When the user says "What's the weather in Seattle in celsius?", the LLM:
-1. Identifies "Seattle" maps to `location` parameter
-2. Identifies "celsius" means `units: "metric"`
-3. Calls the tool with `{"location": "Seattle", "units": "metric"}`
+The LLM reads this description and learns what the tool does, what parameters it accepts, and what format to use. When the user says "Melbourne weather next week", the LLM maps that to `{"action": "forecast", "location": "Melbourne", "days": 7}`.
 
 ## Response Format
 
@@ -202,78 +184,30 @@ Or say "reload tools" to the voice assistant.
 
 ## Workflow Naming Convention
 
-Pattern: `service_action_object` (snake_case)
+### Tool Suites (Preferred for Related Actions)
 
-| Workflow Name | Webhook Path | Tool Name (LLM sees) |
-|---------------|--------------|----------------------|
-| `weather_get_forecast` | `/webhook/weather_get_forecast` | `weather_get_forecast` |
-| `calendar_get_events` | `/webhook/calendar_get_events` | `calendar_get_events` |
-| `radarr_search_movies` | `/webhook/radarr_search_movies` | `radarr_search_movies` |
-| `espn_get_nfl_scores` | `/webhook/espn_get_nfl_scores` | `espn_get_nfl_scores` |
+A single workflow handling multiple actions via a Switch node.
 
-**Important:** The workflow name must match the webhook path exactly.
+**Naming:** `service` (snake_case) - just the service name
 
-## Creating a Voice-Callable Workflow
+| Workflow Name | Actions | Example Queries |
+|---------------|---------|-----------------|
+| `google_tasks` | get, add, complete, delete | "what's on my task list", "add task buy groceries" |
+| `truenas` | status, control | "TrueNAS status", "restart Plex on TrueNAS" |
+| `espn_nhl` | scores, schedule, standings | "NHL scores", "when do the Bruins play next" |
 
-### Step 1: Webhook Trigger
+### Individual Tools
 
-1. Add **Webhook** node as trigger
-2. Set **HTTP Method** to `POST` (required!)
-3. Set **Path** to your workflow name (e.g., `weather_get_forecast`)
-4. Set **Response Mode** to "Using 'Respond to Webhook' Node"
+Single-purpose tools that don't fit a suite pattern.
 
-### Step 2: Add Tool Description
+**Naming:** `service_action_object` (snake_case)
 
-In the webhook node's **Notes** field:
+| Workflow Name | Description |
+|---------------|-------------|
+| `weather_get_forecast` | Get weather forecast |
+| `date_calculate_days_until` | Calculate days until a date |
 
-```
-Get current weather for a location.
-
-Parameters:
-- location (required): City name or zip code
-- units (optional): "metric" or "imperial", defaults to imperial
-
-Returns current temperature and conditions.
-```
-
-**This is how CAAL knows what your tool does and what parameters to send.**
-
-### Step 3: Build Logic
-
-Add nodes to:
-1. Call external APIs (HTTP Request node)
-2. Process/filter data (Code node)
-3. Format response for voice (Code node)
-
-### Step 4: Format Response
-
-In your final Code node:
-
-```javascript
-const data = $input.item.json;
-
-// Format for voice - keep it brief and natural
-const message = `${data.location} is ${data.temp} degrees and ${data.condition}`;
-
-return {
-  message: message,
-  weather: {
-    location: data.location,
-    temp: data.temp,
-    condition: data.condition
-  }
-};
-```
-
-### Step 5: Respond to Webhook
-
-Add a **Respond to Webhook** node at the end.
-
-### Step 6: Enable MCP
-
-1. Go to **Workflow Settings** (gear icon)
-2. Enable **"Available in MCP"**
-3. Save and activate the workflow
+**Important:** The workflow name becomes both the webhook path (`/webhook/google_tasks`) and the tool name the LLM sees.
 
 ## Voice Output Guidelines
 
@@ -298,9 +232,11 @@ All responses are read aloud. Follow these rules:
 Webhook → HTTP Request → Code (format) → Respond
 ```
 
-### Pattern 2: Multi-Step Processing
+### Pattern 2: Tool Suite (Switch-Based)
 ```
-Webhook → HTTP Request → Code (filter) → HTTP Request 2 → Code (format) → Respond
+Webhook → Switch (action) → [get branch] → HTTP Request → Code → Respond
+                           → [add branch] → HTTP Request → Code → Respond
+                           → [delete branch] → HTTP Request → Code → Respond
 ```
 
 ### Pattern 3: Async/Long-Running
@@ -315,15 +251,6 @@ Webhook → Respond ("On it, I'll let you know")
  HTTP Request → POST http://caal:8889/announce
 ```
 
-The announce call:
-```json
-{
-  "method": "POST",
-  "url": "http://caal-agent:8889/announce",
-  "body": {"message": "Your task is complete."}
-}
-```
-
 ## Troubleshooting
 
 | Issue | Solution |
@@ -333,11 +260,10 @@ The announce call:
 | Empty response | Ensure Code node returns `{message: "...", data: ...}` |
 | Webhook 404 | Verify workflow name matches webhook path exactly |
 | Timeout | Use async pattern for long-running tasks |
-| LLM doesn't call tool | Make webhook notes clearer, add example phrases |
+| LLM doesn't call tool | Description may be too restrictive - start broad then scope |
 
-## Further Reading
+## Creating & Sharing Tools
 
-- [N8N-WORKFLOWS.md](https://github.com/CoreWorxLab/caal/blob/main/docs/N8N-WORKFLOWS.md) - Complete workflow integration guide
-- [n8n-workflows/](https://github.com/CoreWorxLab/caal/tree/main/n8n-workflows) - Example workflows
-- [caal-tools](https://github.com/CoreWorxLab/caal-tools) - Browse community-contributed tools
-- [Contributing Guide](https://github.com/CoreWorxLab/caal-tools/blob/main/CONTRIBUTING.md) - Submit your tools
+Browse community tools or submit your own via the **[CAAL Tool Registry](https://github.com/CoreWorxLab/caal-tools)**.
+
+See the [CAAL Tool API](CAAL-Tool-API) for the complete tool spec and submission pipeline, or the [Contributing Guide](https://github.com/CoreWorxLab/caal-tools/blob/main/CONTRIBUTING.md) for step-by-step submission instructions.

@@ -7,11 +7,11 @@
 - [First-Start Wizard](https://github.com/CoreWorxLab/caal#configuration)
 
 **Architecture**
-- **[How Tool Calling Works](How-Tool-Calling-Works)**
+- **[CAAL Tool API](CAAL-Tool-API)**
+- [How Tool Calling Works](How-Tool-Calling-Works)
 - [Voice Pipeline](https://github.com/CoreWorxLab/caal#architecture)
 
-**Creating Tools**
-- [Building Workflows](https://github.com/CoreWorxLab/caal/blob/main/docs/N8N-WORKFLOWS.md)
+**Tools**
 - **[Tool Registry](Tool-Registry)**
 - [Contributing](https://github.com/CoreWorxLab/caal-tools/blob/main/CONTRIBUTING.md)
 
@@ -19,7 +19,7 @@
 - [Home Assistant](https://github.com/CoreWorxLab/caal/blob/main/docs/HOME-ASSISTANT.md)
 - [n8n Setup](https://github.com/CoreWorxLab/caal/blob/main/docs/N8N-WORKFLOWS.md#n8n-setup)
 
-**Advanced**
+**Deployment**
 - [Apple Silicon](https://github.com/CoreWorxLab/caal/blob/main/docs/APPLE-SILICON.md)
 - [Distributed Deployment](https://github.com/CoreWorxLab/caal/blob/main/docs/DISTRIBUTED-DEPLOYMENT.md)
 

@@ -1,6 +1,6 @@
 # Tool Registry
 
-The CAAL Tool Registry is a community-driven platform for sharing voice-optimized n8n workflows. Think of it as an app store for CAAL capabilities.
+The CAAL Tool Registry is a community-driven platform for sharing voice-optimized n8n workflows. Think of it as an app store for CAAL capabilities. The registry is part of the [CAAL Tool API](CAAL-Tool-API), which defines how tools are built, shared, and installed.
 
 ## What Makes Registry Tools Special?
 
@@ -207,7 +207,7 @@ Your tool must:
 - [ ] Not contain hardcoded secrets
 - [ ] Respond quickly. Use quick response + delayed /announce webhook for longer tasks
 
-**See [How Tool Calling Works](How-Tool-Calling-Works#creating-a-voice-callable-workflow) for detailed workflow building guide.**
+**See the [CAAL Tool API](CAAL-Tool-API) for the complete tool spec and [How Tool Calling Works](How-Tool-Calling-Works) for how CAAL discovers and executes tools.**
 
 ## Submission Pipeline
 
@@ -411,6 +411,7 @@ No obligation, but appreciated! If a tool breaks due to API changes, community m
 
 ## Further Reading
 
-- [How Tool Calling Works](How-Tool-Calling-Works) - Understand CAAL's tool execution system
-- [Building Workflows](https://github.com/CoreWorxLab/caal/blob/main/docs/N8N-WORKFLOWS.md) - Create voice-callable workflows
-- [n8n Workflows](https://github.com/CoreWorxLab/caal/tree/main/n8n-workflows) - Example workflows
+- [CAAL Tool API](CAAL-Tool-API) - Complete tool system: spec, registry, submission pipeline
+- [How Tool Calling Works](How-Tool-Calling-Works) - How CAAL discovers and executes tools via MCP
+- [n8n Integration](https://github.com/CoreWorxLab/caal/blob/main/docs/N8N-WORKFLOWS.md) - n8n MCP setup and configuration
+- [Contributing Guide](https://github.com/CoreWorxLab/caal-tools/blob/main/CONTRIBUTING.md) - Build and submit tools

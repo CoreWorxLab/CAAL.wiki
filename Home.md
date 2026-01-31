@@ -9,11 +9,11 @@ Welcome to the CAAL documentation wiki. CAAL is a local voice assistant built on
 - [First-Start Wizard](https://github.com/CoreWorxLab/caal#configuration) - Configure LLM, TTS, and integrations
 
 ### Architecture & Concepts
-- **[How Tool Calling Works](How-Tool-Calling-Works)** - Complete guide to CAAL's tool discovery and execution system
+- **[CAAL Tool API](CAAL-Tool-API)** - The complete tool system: spec, registry, submission pipeline, and install flow
+- **[How Tool Calling Works](How-Tool-Calling-Works)** - How CAAL discovers and executes tools via MCP
 - [Voice Pipeline](https://github.com/CoreWorxLab/caal#architecture) - STT → LLM → TTS flow
 
-### Creating Tools
-- **[Building n8n Workflows](https://github.com/CoreWorxLab/caal/blob/main/docs/N8N-WORKFLOWS.md)** - Create voice-callable tools
+### Tools
 - **[Tool Registry](Tool-Registry)** - Browse, install, and submit community tools
 - [Contributing Guide](https://github.com/CoreWorxLab/caal-tools/blob/main/CONTRIBUTING.md) - Submit your tools
 
@@ -21,7 +21,7 @@ Welcome to the CAAL documentation wiki. CAAL is a local voice assistant built on
 - [Home Assistant](https://github.com/CoreWorxLab/caal/blob/main/docs/HOME-ASSISTANT.md) - Smart home voice control
 - [n8n Setup](https://github.com/CoreWorxLab/caal/blob/main/docs/N8N-WORKFLOWS.md#n8n-setup) - Enable MCP and configure workflows
 
-### Advanced Topics
+### Deployment
 - [Apple Silicon](https://github.com/CoreWorxLab/caal/blob/main/docs/APPLE-SILICON.md) - Run on M1/M2/M3/M4 Macs
 - [Distributed Deployment](https://github.com/CoreWorxLab/caal/blob/main/docs/DISTRIBUTED-DEPLOYMENT.md) - Split GPU backend and frontend
 
@@ -37,21 +37,27 @@ Infrastructure Layer (CAAL)
 ├── Memory - Memento, temporal awareness
 └── Integrations - MCP protocol
 
-Application Layer (n8n workflows)
+Application Layer (CAAL Tool API)
 ├── Smart home control
 ├── Personal productivity
 ├── Media management
 └── Whatever you build
 ```
 
+### CAAL Tool API
+
+The [CAAL Tool API](CAAL-Tool-API) defines how tools are built, shared, and installed:
+
+- **Tool Spec** - Webhook + notes + MCP. Tool suites (Switch-based multi-action) or individual tools.
+- **Registry** - Community tools at [github.com/CoreWorxLab/caal-tools](https://github.com/CoreWorxLab/caal-tools)
+- **Submission Pipeline** - Client-side sanitization → VPS metadata generation → GitHub PR → automated review
+- **Install Flow** - Browse in CAAL UI → configure variables/credentials → one-click install
+
 ### Tool Acquisition Hierarchy
 1. **Check existing tools** - "I can already do that"
 2. **Check registry** - "Found one, want me to install it?"
 3. **Adapt from registry** - "Found something close, let me tweak it"
 4. **Build from scratch** - "Nothing exists, I'll create one"
-
-### Community Tool Registry
-Browse, install, and share CAAL-optimized workflows at [github.com/CoreWorxLab/caal-tools](https://github.com/CoreWorxLab/caal-tools).
 
 ## Support
 
