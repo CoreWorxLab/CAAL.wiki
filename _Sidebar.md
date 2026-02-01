@@ -19,6 +19,9 @@
 - [Home Assistant](https://github.com/CoreWorxLab/caal/blob/main/docs/HOME-ASSISTANT.md)
 - [n8n Setup](https://github.com/CoreWorxLab/caal/blob/main/docs/N8N-WORKFLOWS.md#n8n-setup)
 
+**Language Support**
+- **[Internationalization](Internationalization)**
+
 **Deployment**
 - [Apple Silicon](https://github.com/CoreWorxLab/caal/blob/main/docs/APPLE-SILICON.md)
 - [Distributed Deployment](https://github.com/CoreWorxLab/caal/blob/main/docs/DISTRIBUTED-DEPLOYMENT.md)
