@@ -54,7 +54,7 @@ See the full step-by-step guide in the [i18n documentation](https://github.com/C
 |---|------|-------|
 | 1 | System prompt | `prompt/{lang}/default.md` |
 | 2 | Wake greetings | `prompt/{lang}/greetings.txt` |
-| 3 | Piper voice mapping | `voice_agent.py` → `PIPER_VOICE_MAP` |
+| 3 | Piper voice mapping | `src/caal/settings.py` → `PIPER_VOICE_MAP` |
 | 4 | Date/time formatting | `src/caal/utils/formatting.py` |
 | 5 | Locale config | `frontend/src/i18n/config.ts` → `locales` |
 | 6 | UI translations | `frontend/messages/{lang}.json` |
