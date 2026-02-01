@@ -8,6 +8,7 @@ CAAL supports multiple languages across all components: voice pipeline (STT, LLM
 |------|----------|----------|--------|------------------|---------|
 | `en` | English  | ✅       | ✅     | ✅               | ✅      |
 | `fr` | French   | ✅       | ✅     | ✅               | ✅      |
+| `it` | Italian  | ✅       | ✅     | ✅               | ✅      |
 
 ## How It Works
 
