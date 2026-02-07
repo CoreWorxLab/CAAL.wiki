@@ -6,7 +6,7 @@ Welcome to the CAAL documentation wiki. CAAL is a local voice assistant built on
 
 ### Getting Started
 - [Installation](https://github.com/CoreWorxLab/caal#quick-start) - Get CAAL running in minutes
-- [First-Start Wizard](https://github.com/CoreWorxLab/caal#configuration) - Configure LLM, TTS, and integrations
+- [First-Start Wizard](https://github.com/CoreWorxLab/caal#configuration) - Configure STT, LLM, TTS, and integrations
 
 ### Architecture & Concepts
 - **[CAAL Tool API](CAAL-Tool-API)** - The complete tool system: spec, registry, submission pipeline, and install flow
@@ -33,7 +33,7 @@ CAAL is not just a voice assistant - it's an **infrastructure layer**. The voice
 ```
 Infrastructure Layer (CAAL)
 ├── Voice Pipeline - LiveKit, STT, TTS
-├── Routing - Groq/Ollama, tool calling
+├── Routing - Ollama/Groq/OpenRouter/OpenAI-compatible, tool calling
 ├── Memory - Memento, temporal awareness
 └── Integrations - MCP protocol
 
