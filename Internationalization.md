@@ -9,6 +9,7 @@ CAAL supports multiple languages across all components: voice pipeline (STT, LLM
 | `en` | English  | ✅       | ✅     | ✅               | ✅      |
 | `fr` | French   | ✅       | ✅     | ✅               | ✅      |
 | `it` | Italian  | ✅       | ✅     | ✅               | ✅      |
+| `pt` | Portuguese (BR) | ✅ | ✅ | ✅ | ✅ |
 
 ## How It Works
 
@@ -60,6 +61,6 @@ See the full step-by-step guide in the [i18n documentation](https://github.com/C
 | 5 | Locale config | `frontend/src/i18n/config.ts` → `locales` |
 | 6 | UI translations | `frontend/messages/{lang}.json` |
 | 7 | Language dropdowns | `settings-panel.tsx` + `language-selector.tsx` → `LANGUAGES` |
-| 8 | Piper model maps | `language-selector.tsx` + `settings-panel.tsx` |
+| 8 | Piper model maps | `language-selector.tsx` + `settings-panel.tsx` + `setup-wizard.tsx` |
 | 9 | Mobile translations | `mobile/lib/l10n/app_{lang}.arb` |
 | 10 | Mobile locale support | `locale_provider.dart` + `settings_screen.dart` |
