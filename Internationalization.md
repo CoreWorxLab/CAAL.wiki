@@ -57,10 +57,12 @@ See the full step-by-step guide in the [i18n documentation](https://github.com/C
 | 1 | System prompt | `prompt/{lang}/default.md` |
 | 2 | Wake greetings | `prompt/{lang}/greetings.txt` |
 | 3 | Piper voice mapping | `src/caal/settings.py` → `PIPER_VOICE_MAP` |
-| 4 | Date/time formatting | `src/caal/utils/formatting.py` |
-| 5 | Locale config | `frontend/src/i18n/config.ts` → `locales` |
-| 6 | UI translations | `frontend/messages/{lang}.json` |
-| 7 | Language dropdowns | `settings-panel.tsx` + `language-selector.tsx` → `LANGUAGES` |
-| 8 | Piper model maps | `language-selector.tsx` + `settings-panel.tsx` + `setup-wizard.tsx` |
-| 9 | Mobile translations | `mobile/lib/l10n/app_{lang}.arb` |
-| 10 | Mobile locale support | `locale_provider.dart` + `settings_screen.dart` |
+| 4 | Piper voice dropdown list | `src/caal/webhooks.py` → `PIPER_VOICES` |
+| 5 | Date/time formatting | `src/caal/utils/formatting.py` |
+| 6 | Date context string | `src/caal/settings.py` → `load_prompt_with_context()` |
+| 7 | Locale config | `frontend/src/i18n/config.ts` → `locales` |
+| 8 | UI translations | `frontend/messages/{lang}.json` |
+| 9 | Language dropdowns | `settings-panel.tsx` + `language-selector.tsx` → `LANGUAGES` |
+| 10 | Piper model maps | `language-selector.tsx` + `settings-panel.tsx` + `setup-wizard.tsx` |
+| 11 | Mobile translations | `mobile/lib/l10n/app_{lang}.arb` |
+| 12 | Mobile locale support | `locale_provider.dart` + `settings_screen.dart` |
